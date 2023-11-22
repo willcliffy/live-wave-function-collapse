@@ -89,6 +89,9 @@ visible = false
 mesh = SubResource("BoxMesh_focph")
 skeleton = NodePath("../ConstrainHighlight")
 
+[node name="Mesh" type="MeshInstance3D" parent="."]
+visible = false
+
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
