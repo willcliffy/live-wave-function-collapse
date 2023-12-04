@@ -30,9 +30,13 @@ var CLIFF_DETECTION_SKIRT = 0.3
 
 
 var slot_matrix = []
-var map_size: Vector3
+
 var last_position = Vector2(0, 0)
 var initializing = false
+
+var map_size: Vector3
+var map_chunk_size: Vector3
+var map_chunk_overlap: int
 
 
 func _process(_delta):
@@ -40,10 +44,10 @@ func _process(_delta):
 		return
 
 	if last_position.y == map_size.y:
-		print(Time.get_datetime_string_from_system(), " done creating visual slots")
 		initializing = false
+		print(Time.get_datetime_string_from_system(), " done creating visual slots")
 		WFC.slot_constrained.connect(play_constrain_animation, CONNECT_DEFERRED)
-		WFC.initialize(map_size)
+		WFC.initialize(map_size, map_chunk_size, map_chunk_overlap)
 		return
 
 	for z in range(map_size.z):
@@ -61,8 +65,11 @@ func _process(_delta):
 		last_position.y += 1
 
 
-func initialize_map(input_map_size: Vector3):
+func initialize_map(input_map_size: Vector3, input_map_chunk_size: Vector3, input_map_chunk_overlap: int):
 	map_size = input_map_size
+	map_chunk_size = input_map_chunk_size
+	map_chunk_overlap = input_map_chunk_overlap
+
 	$CameraBase.position += Vector3(map_size.x / 2, 0, map_size.z / 2)
 	for y in range(map_size.y):
 		slot_matrix.append([])
